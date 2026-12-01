@@ -40,6 +40,9 @@ public class SwapperConfigurationCompatibilityTest
 	public void setup()
 	{
 		MockitoAnnotations.openMocks(this);
+		ItemComposition potion = mock(ItemComposition.class);
+		when(potion.getInventoryActions()).thenReturn(new String[] { "Drink", null, null, "Empty", "Drop" });
+		when(client.getItemDefinition(100)).thenReturn(potion);
 		config = mock(ImprovedMenusConfig.class, CALLS_REAL_METHODS);
 		when(config.revealKey()).thenReturn(ImprovedMenusConfig.RevealKey.NONE);
 		when(config.enableColors()).thenReturn(true);

@@ -21,6 +21,9 @@ public class MenuEngineTest
 	public void setup()
 	{
 		client = mock(Client.class);
+		ItemComposition potion = mock(ItemComposition.class);
+		when(potion.getInventoryActions()).thenReturn(new String[] { "Drink", null, null, "Empty", "Drop" });
+		when(client.getItemDefinition(100)).thenReturn(potion);
 		config = mock(ImprovedMenusConfig.class);
 		when(config.revealKey()).thenReturn(ImprovedMenusConfig.RevealKey.NONE);
 		when(config.itemRules()).thenReturn("");

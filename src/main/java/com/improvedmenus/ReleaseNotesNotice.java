@@ -54,7 +54,7 @@ final class ReleaseNotesNotice
 				|| RELEASE.equals(config.getConfiguration(ImprovedMenusConfig.GROUP, KEY)))
 			return;
 		chat.queue(QueuedMessage.builder().type(ChatMessageType.CONSOLE).value(
-				"[Improved Right-Clicks] Updates:<br>* Find controls under Icons, Actions, Style and General; changes apply immediately.<br>* Profiles, Undo, saved colors and Right Click Styler compatibility are preserved.")
+				"[Improved Right-Clicks] Updates:<br>* Find controls under Icons, Actions, Style and General; changes apply immediately.<br>* Profiles, Undo, saved colors and Right Click Styler compatibility are preserved.<br>* Potion Empty protection no longer hides Empty on fruit baskets or vegetable sacks.")
 				.build());
 		config.setConfiguration(ImprovedMenusConfig.GROUP, KEY, RELEASE);
 	}

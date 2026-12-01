@@ -383,6 +383,15 @@ final class MenuEngine
 		return false;
 	}
 
+	private boolean hasDrinkAction(int itemId)
+	{
+		if (itemId < 0)
+			return false;
+		ItemComposition item = client.getItemDefinition(itemId);
+		String[] actions = item == null ? null : item.getInventoryActions();
+		return actions != null && Arrays.asList(actions).contains("Drink");
+	}
+
 	String reason(MenuEntry entry, MenuEntry[] siblings, String target, String option, Context c)
 	{
 		MenuAction type = entry.getType();
@@ -410,7 +419,8 @@ final class MenuEngine
 				return "bank protection";
 			}
 		}
-		if (inventory && config.potionEmpty() && option.equalsIgnoreCase("Empty") && target.matches(".*\\([1-9]\\)$"))
+		if (inventory && config.potionEmpty() && option.equalsIgnoreCase("Empty") && target.matches(".*\\([1-9]\\)$")
+				&& hasDrinkAction(entry.getItemId()))
 		{
 			return "potion Empty protection";
 		}
