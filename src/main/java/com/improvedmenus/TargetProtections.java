@@ -69,7 +69,8 @@ final class TargetProtections
 	private ItemManager items;
 
 	// Default exceptions from No Use Player (Copyright 2024 Lola Egherman).
-	static final String DEFAULT_PLAYER_ITEMS = "neutralising potion, weapon store key, broken shield, half certificate, yellow egg, poisoned egg, spiked/pois. egg, omega egg, old school bond, healing vial(1), healing vial(2), healing vial(3), healing vial(4), scroll";
+	static final String DEFAULT_PLAYER_ITEMS = "neutralising potion, weapon store key, broken shield, half certificate, yellow egg, poisoned egg, spiked/pois. egg, omega egg, old school bond, healing vial(1), healing vial(2), healing vial(3), healing vial(4), scroll, "
+			+ "ruby harvest, sapphire glacialis, snowy knight, black warlock, sunlight moth, moonlight moth";
 	// Published useful-target catalog from Don't Telegrab NPCs (Copyright 2025 ldavid432).
 	private static final Set<Integer> TELEGRAB_TARGETS = Set.of(NpcID.SAILING_TERN_DEAD, NpcID.SAILING_OSPREY_DEAD,
 			NpcID.SAILING_FRIGATEBIRD_DEAD, NpcID.SAILING_ALBATROSS_DEAD, NpcID.SAILING_DOLPHIN_DEAD,

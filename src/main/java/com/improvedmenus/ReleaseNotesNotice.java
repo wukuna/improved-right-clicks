@@ -54,7 +54,7 @@ final class ReleaseNotesNotice
 				|| RELEASE.equals(config.getConfiguration(ImprovedMenusConfig.GROUP, KEY)))
 			return;
 		chat.queue(QueuedMessage.builder().type(ChatMessageType.CONSOLE).value(
-				"[Improved Right-Clicks] Updates:<br>* Find controls under Icons, Actions, Style and General; changes apply immediately.<br>* Profiles, Undo, saved colors and Right Click Styler compatibility are preserved.<br>* Potion Empty protection no longer hides Empty on fruit baskets or vegetable sacks.")
+				"[Improved Right-Clicks] Updates:<br>* Find controls under Icons, Actions, Style and General. Changes apply immediately.<br>* Profiles, Undo, saved colors and Right Click Styler compatibility are preserved.<br>* Potion Empty protection no longer hides Empty on fruit baskets or vegetable sacks.<br>* The default No Use on Player list allows filled butterfly and moth jars. Custom lists stay unchanged.")
 				.build());
 		config.setConfiguration(ImprovedMenusConfig.GROUP, KEY, RELEASE);
 	}

@@ -107,6 +107,46 @@ public class TargetAndCleanupTest
 	}
 
 	@Test
+	public void butterfliesAndMothsAreAllowedOnlyByTheDefaultList()
+	{
+		when(config.noUsePlayer()).thenReturn(true);
+		for (String name : new String[] { "Ruby harvest", "Sapphire glacialis", "Snowy knight",
+				"Black warlock", "Sunlight moth", "Moonlight moth" })
+		{
+			selectItem(name);
+			Menu menu = TestMenus.menu(entry(MenuAction.WIDGET_TARGET_ON_PLAYER, "Use"));
+			engine.applyTargetProtections(menu);
+			assertEquals(name, 1, menu.getMenuEntries().length);
+		}
+		when(config.playerUseItems()).thenReturn("Knife");
+		Menu menu = TestMenus.menu(entry(MenuAction.WIDGET_TARGET_ON_PLAYER, "Use"));
+		engine.applyTargetProtections(menu);
+		assertEquals(0, menu.getMenuEntries().length);
+	}
+
+	@Test
+	public void jarExceptionsDoNotAllowSimilarItemsOrChangeCustomLists()
+	{
+		when(config.noUsePlayer()).thenReturn(true);
+		for (String name : new String[] { "Moonlight moth wing", "Butterfly jar", "Black warlock mix (2)" })
+		{
+			selectItem(name);
+			Menu menu = TestMenus.menu(entry(MenuAction.WIDGET_TARGET_ON_PLAYER, "Use"));
+			engine.applyTargetProtections(menu);
+			assertEquals(name, 0, menu.getMenuEntries().length);
+		}
+		when(config.playerUseItems()).thenReturn("Knife, Ruby harvest");
+		selectItem("<col=ff0000>Ruby harvest</col>");
+		Menu menu = TestMenus.menu(entry(MenuAction.WIDGET_TARGET_ON_PLAYER, "Use"));
+		engine.applyTargetProtections(menu);
+		assertEquals(1, menu.getMenuEntries().length);
+		selectItem("Sunlight moth");
+		engine.applyTargetProtections(menu);
+		assertEquals(0, menu.getMenuEntries().length);
+		assertEquals("Knife, Ruby harvest", config.playerUseItems());
+	}
+
+	@Test
 	public void allowedQuestItemAndCustomItemArePreserved()
 	{
 		when(config.noUsePlayer()).thenReturn(true);
