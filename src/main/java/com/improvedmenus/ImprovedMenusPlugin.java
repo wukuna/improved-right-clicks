@@ -350,7 +350,7 @@ public class ImprovedMenusPlugin extends Plugin
 		else if (navigation == null)
 		{
 			panel = new ImprovedMenusPanel(store, engine, this::openSettings, lootCompatibility::status);
-			navigation = NavigationButton.builder().tooltip("Improved Right-Clicks").icon(icon()).priority(6)
+			navigation = NavigationButton.builder().tooltip("Improved Right-Clicks").icon(icon()).priority(8)
 					.panel(panel).build();
 			toolbar.addNavigation(navigation);
 		}
